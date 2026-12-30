@@ -23,7 +23,7 @@ Kurdish Voice turns spoken Kurdish into writing, in Badini and Sorani. Speech re
 | `ort/` | ONNX Runtime Web 1.23.0 |
 | `sw.js` | Opens the page without internet |
 
-There is no build step. To run it locally: `python3 -m http.server`, then open `http://localhost:8000`.
+There is no build step. To try it on your own computer: `python3 -m http.server`, then open `http://localhost:8000`.
 
 ## Accuracy
 
