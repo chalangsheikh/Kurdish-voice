@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="kmr" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurdish Voice</title>
+<meta name="claude:search" content="Kurdish Voice turns spoken Kurdish into written text, in Badini and Sorani. A person presses the button, speaks, and reads, corrects and copies the writing. The voice weaves a Kurdish kilim pattern while they speak. A speech to text, dictation and transcription tool in Kurdish script, right to left.">
+<meta name="description" content="باخڤە، ئەز دێ نڤیسم. نڤیسینا ئاخفتنێ ب زاراڤێن بادینی و سۆرانی.">
+<meta name="theme-color" content="#4a0d26">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Kurdish Voice">
+<link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <canvas id="rug" aria-hidden="true"></canvas>
+  <div class="name">
+    <h1 lang="en" dir="ltr">Kurdish Voice</h1>
+    <p data-t="tag">باخڤە، ئەز دێ نڤیسم</p>
+  </div>
+</header>
+
+<main>
+  <div class="dialects" role="radiogroup" aria-label="زاراڤ">
+    <label><input type="radio" name="dialect" id="badini" value="badini" checked><span>بادینی</span></label>
+    <label><input type="radio" name="dialect" id="sorani" value="sorani"><span>سۆرانی</span></label>
+  </div>
+
+  <section class="sheet">
+    <textarea id="text" rows="3" spellcheck="false" autocomplete="off" data-ph="empty" placeholder="ئاخفتنا تە دێ ل ڤێرێ هێتە نڤیسین."></textarea>
+    <p id="live" aria-hidden="true"></p>
+    <div class="tools">
+      <button id="copy" data-t="copy">کۆپی بکە</button>
+      <button id="send" data-t="send" hidden>بهنێرە</button>
+      <button id="fix" data-t="fix" hidden>راست بکە</button>
+      <button id="wipe" data-t="wipe">ژێ ببە</button>
+    </div>
+  </section>
+
+  <section class="speak">
+    <p id="status" role="status"></p>
+    <div id="bar" hidden><i></i></div>
+    <div class="row">
+      <button id="file" class="side" data-t="file">دەنگەکی هەلبژێرە</button>
+      <button id="mic" aria-label="دەست پێ بکە" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="on"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></g><rect class="off" x="7" y="7" width="10" height="10" rx="1"/></svg>
+      </button>
+      <span id="clock" class="side" dir="ltr">0:00</span>
+    </div>
+    <input type="file" id="pick" accept="audio/*,video/mp4,.m4a,.ogg,.opus" hidden>
+  </section>
+</main>
+
+<section class="more">
+  <div class="how">
+    <h2 data-t="how">چەوا کار دکەت؟</h2>
+    <ol>
+      <li data-t="s1">زاراڤێ خۆ هەلبژێرە.</li>
+      <li data-t="s2">دوگمێ بگڤێشە و باخڤە.</li>
+      <li data-t="s3">نڤیسینێ راست بکە و کۆپی بکە.</li>
+    </ol>
+  </div>
+  <div class="note">
+    <p class="big" data-t="private">دەنگێ تە ژ تێلەفۆنا تە دەرناکەڤیت.</p>
+    <p data-t="mistakes">جارجار خەلەتی تێدا هەنە. تو دشێی ب دەستێ خۆ راست بکەی.</p>
+  </div>
+  <div class="past" id="past" hidden>
+    <h2 data-t="past">نڤیسینێن من</h2>
+    <ul id="list"></ul>
+  </div>
+</section>
+
+<footer>
+  <p><span data-t="model">مۆدێلێ دەنگی:</span> <a lang="en" dir="ltr" href="https://github.com/homam931/kurdish-asr-models" target="_blank" rel="noopener">Homam Kurdish Voice, Ayoob Nazi</a> <a lang="en" dir="ltr" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
